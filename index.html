@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio de evidencias · Implementación de un ataque por malware</title>
+<meta name="description" content="Portafolio de evidencias sobre la implementación de un ataque por malware combinado con ingeniería social y sus estrategias de defensa y detección. Oscar David Garcés Lans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#inicio" aria-label="Inicio del portafolio">
+      <span class="dot" aria-hidden="true"></span>
+      <span><b>Portafolio de evidencias</b><span>Ingeniería social</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menú</button>
+    <nav class="nav-links" id="navLinks" aria-label="Secciones del portafolio">
+      <a href="#introduccion">Introducción</a>
+      <a href="#escenario">Escenario</a>
+      <a href="#desarrollo">Desarrollo</a>
+      <a href="#malware">Malware</a>
+      <a href="#vector">Vector</a>
+      <a href="#objetivo">Objetivo</a>
+      <a href="#defensa">Defensa</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <p class="eyebrow">Portafolio de evidencias</p>
+    <h1>Implementación de un ataque por malware</h1>
+    <p class="sub">Análisis conceptual de un ataque que combina malware con ingeniería social, orientado a derivar estrategias de defensa y de detección de intrusiones.</p>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="idcard">
+      <div><p class="k">Estudiante</p><p class="v">Oscar David Garcés Lans</p></div>
+      <div><p class="k">Materia</p><p class="v">Ingeniería social</p></div>
+      <div><p class="k">Institución</p><p class="v">Corporación Universitaria Minuto de Dios (UNIMINUTO)</p></div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <!-- INTRODUCCIÓN -->
+  <section id="introduccion">
+    <div class="wrap reveal">
+      <p class="s-eyebrow mono"><i></i>00 · Apertura</p>
+      <h2 class="s-title">Introducción</h2>
+      <p class="lead">Este portafolio reúne, de manera estructurada, el trabajo desarrollado en el curso de Ingeniería social en torno a un eje central: comprender cómo se articula un ataque que combina malware con técnicas de ingeniería social, con el propósito último de derivar estrategias de defensa y de detección aplicables a organizaciones reales.</p>
+      <p>El propósito es doble. Por una parte, evidenciar la apropiación de los conceptos fundamentales de la ingeniería social (entendida como el conjunto de técnicas de manipulación psicológica que buscan inducir a las personas a ejecutar acciones o a revelar información confidencial, según Prado Díaz, 2021) y del malware como herramienta técnica que materializa el ataque. Por otra parte, y de forma prioritaria, traducir ese conocimiento en capacidades defensivas y de detección: identificar vulnerabilidades, anticipar el comportamiento del atacante y proponer controles que reduzcan el riesgo.</p>
+      <p>La importancia del portafolio radica en que la mayoría de los incidentes de seguridad no se originan en fallas puramente tecnológicas, sino en la explotación del factor humano. El phishing continúa siendo uno de los vectores de entrada más frecuentes y efectivos en las organizaciones (Benavides et al., 2020), lo que hace indispensable estudiar el fenómeno desde una perspectiva integral: técnica, humana y organizacional. Analizar un escenario realista permite comprender la lógica del atacante para, a partir de ella, diseñar defensas y mecanismos de detección más pertinentes.</p>
+      <p>El portafolio se organiza en los siguientes apartados. En la <strong>Introducción</strong> se expone el propósito, la importancia y la estructura del trabajo. En el <strong>Contenido</strong> se desarrolla el caso de estudio en seis partes: el planteamiento del escenario de ataque; el desarrollo del ataque en sus fases de reconocimiento, explotación y post-explotación; la selección y justificación del tipo de malware; la definición del vector de ingeniería social; la justificación del objetivo y de las superficies de ataque; y, a modo de conclusión, la propuesta de estrategias de defensa. Finalmente, en las <strong>Referencias bibliográficas</strong> se relacionan las fuentes consultadas bajo la norma APA.</p>
+      <div class="callout">
+        <p><b>Aclaración ética.</b> Este trabajo se desarrolla con fines exclusivamente académicos y defensivos. La descripción del ataque se mantiene en un nivel conceptual, apoyada en marcos reconocidos como MITRE ATT&amp;CK, sin incluir código, cargas maliciosas ni instrucciones operativas, en coherencia con la reflexión sobre el uso responsable del conocimiento en ciberseguridad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCENARIO -->
+  <section id="escenario">
+    <div class="wrap reveal">
+      <p class="s-eyebrow mono"><i></i>01 · Contenido</p>
+      <h2 class="s-title">Escenario de ataque</h2>
+      <p>Se plantea un escenario verosímil, inspirado en el sector financiero cooperativo colombiano: un entorno altamente regulado y custodio de información sensible, en el que un incidente de seguridad tiene consecuencias económicas, reputacionales y regulatorias.</p>
+      <h3 class="sub-h">Organización objetivo</h3>
+      <p>Una cooperativa de ahorro y crédito de tamaño mediano (aproximadamente 200 empleados y varias agencias regionales), vigilada por la Superintendencia de la Economía Solidaria. La entidad administra datos personales y financieros de sus asociados, opera un sistema financiero central (core) y depende del correo electrónico para su operación diaria.</p>
+      <h3 class="sub-h">Naturaleza del ataque</h3>
+      <p>Un ataque dirigido de ransomware con doble extorsión, cuya puerta de entrada es una campaña de spear-phishing con pretexting. El atacante se hace pasar por un ente de control o por un proveedor tecnológico de confianza para lograr que un empleado con acceso privilegiado ejecute, sin saberlo, la carga inicial del ataque.</p>
+      <h3 class="sub-h">Motivación</h3>
+      <p>Es principalmente económica (el pago del rescate) y se refuerza con una palanca reputacional y regulatoria: la amenaza de publicar datos de los asociados incrementa la presión sobre la entidad para pagar y evitar sanciones por incumplimiento en materia de protección de datos.</p>
+    </div>
+  </section>
+
+  <!-- DESARROLLO -->
+  <section id="desarrollo">
+    <div class="wrap reveal">
+      <p class="s-eyebrow mono"><i></i>02 · Contenido</p>
+      <h2 class="s-title">Desarrollo del ataque</h2>
+      <p>El ataque se describe siguiendo tres grandes fases, alineadas con la cadena de ataque (kill chain) y con las tácticas del marco MITRE ATT&amp;CK. La descripción es conceptual: busca explicar la lógica del adversario, no reproducir procedimientos ofensivos.</p>
+      <div class="phases">
+        <div class="phase" data-n="01">
+          <h4>Fase de reconocimiento</h4>
+          <p>El atacante recopila información pública sobre la organización sin interactuar directamente con sus sistemas (reconocimiento pasivo). Consulta el sitio web institucional, perfiles profesionales en redes como LinkedIn, publicaciones en redes sociales, noticias y procesos de contratación publicados. Con ello construye un mapa de la entidad: organigrama aproximado, nombres y cargos de personas clave (dirección, tesorería, tecnología), el formato de las direcciones de correo, los proveedores tecnológicos y los entes de control con los que se relaciona. Esta inteligencia le permite personalizar el engaño y seleccionar a las víctimas más adecuadas.</p>
+          <p class="mitre">Táctica MITRE ATT&amp;CK · Reconnaissance</p>
+        </div>
+        <div class="phase" data-n="02">
+          <h4>Fase de explotación (acceso inicial)</h4>
+          <p>Con la información anterior, el atacante elabora un correo de spear-phishing dirigido a un empleado de un área sensible, por ejemplo tesorería o contabilidad. El mensaje emplea un pretexto creíble (una supuesta comunicación de un ente de control que solicita diligenciar un formato adjunto de forma urgente, o una factura de un proveedor conocido) y suplanta la identidad visual mediante logos y firmas, transmitiendo autoridad y urgencia. Cuando la víctima abre el archivo adjunto o el enlace y habilita su contenido, se produce la ejecución de la carga maliciosa que otorga al atacante un primer punto de apoyo dentro de la red. Conviene subrayar que el compromiso se logra por una acción humana inducida, no por una falla puramente técnica: la ingeniería social es el habilitador del ataque.</p>
+          <p class="mitre">Tácticas MITRE ATT&amp;CK · Initial Access · Execution</p>
+        </div>
+        <div class="phase" data-n="03">
+          <h4>Fase de post-explotación</h4>
+          <p>Una vez dentro, el atacante busca consolidar y ampliar su acceso. Las acciones típicas, en su nivel conceptual, son:</p>
+          <ul class="clean">
+            <li><b>Persistencia:</b> establece mecanismos para mantener el acceso aunque el equipo se reinicie.</li>
+            <li><b>Escalada de privilegios:</b> procura obtener credenciales con mayores permisos, como cuentas administrativas.</li>
+            <li><b>Reconocimiento interno y movimiento lateral:</b> explora la red, identifica los servidores críticos (core financiero, archivos, copias de respaldo) y se desplaza hacia ellos.</li>
+            <li><b>Exfiltración de datos:</b> antes de cifrar, extrae información sensible de los asociados para utilizarla como palanca de extorsión.</li>
+            <li><b>Impacto:</b> despliega el ransomware, cifra los sistemas y presenta una nota de rescate. Al haber exfiltrado datos, aplica la doble extorsión: exige pago para descifrar la información y, además, para no publicarla.</li>
+          </ul>
+          <p class="mitre">Tácticas MITRE ATT&amp;CK · Persistence · Privilege Escalation · Discovery · Lateral Movement · Collection · Exfiltration · Impact</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MALWARE -->
+  <section id="malware">
+    <div class="wrap reveal">
+      <p class="s-eyebrow mono"><i></i>03 · Contenido</p>
+      <h2 class="s-title">Selección y justificación del tipo de malware</h2>
+      <span class="tag">Tipo seleccionado: ransomware con exfiltración (doble extorsión)</span>
+      <p>El ransomware es un software malicioso diseñado para cifrar los archivos o bloquear los sistemas de la víctima y exigir un pago (rescate) a cambio de restaurar el acceso. En su modalidad moderna de doble extorsión, además de cifrar, el atacante extrae información antes del cifrado y amenaza con publicarla si no se paga.</p>
+      <p>La elección de este tipo de malware se justifica por su coherencia con el escenario planteado, en varios sentidos:</p>
+      <ul class="clean">
+        <li><b>Alineación con la motivación económica:</b> el ransomware materializa de forma directa el objetivo lucrativo del atacante y, gracias al modelo de ransomware como servicio (RaaS), se ha vuelto ampliamente accesible, lo que aumenta su probabilidad de ocurrencia.</li>
+        <li><b>Impacto máximo sobre una entidad financiera:</b> cifrar el core financiero y los servidores de archivos interrumpe por completo la operación, generando una presión intensa para pagar rápidamente.</li>
+        <li><b>La doble extorsión potencia la palanca regulatoria:</b> al tratarse de datos personales y financieros de asociados, la amenaza de divulgación añade el riesgo de sanciones por incumplimiento normativo, incrementando la disposición a pagar.</li>
+        <li><b>Sinergia con la ingeniería social:</b> el ransomware necesita un vector de entrada, y el correo de phishing es históricamente uno de los más eficaces (Benavides et al., 2020); esta combinación es una de las cadenas de ataque más documentadas a nivel mundial (ENISA, 2023).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- VECTOR -->
+  <section id="vector">
+    <div class="wrap reveal">
+      <p class="s-eyebrow mono"><i></i>04 · Contenido</p>
+      <h2 class="s-title">Vector de ingeniería social empleado</h2>
+      <span class="tag">Vector: spear-phishing apoyado en pretexting</span>
+      <p>El spear-phishing es una variante dirigida y personalizada del phishing: en lugar de enviar un mensaje genérico masivo, el atacante adapta el correo a una víctima concreta usando la información recopilada en el reconocimiento. El pretexting consiste en construir una historia o identidad falsa creíble (por ejemplo, un ente de control o un proveedor) que sirva de excusa para la solicitud.</p>
+      <p>Este vector sería especialmente efectivo en el escenario planteado por las siguientes razones, apoyadas en los principios de influencia y en la evidencia de la literatura:</p>
+      <ul class="clean">
+        <li><b>Autoridad:</b> suplantar a un ente de control o a un superior jerárquico aprovecha la tendencia a obedecer a figuras de autoridad, reduciendo el escrutinio del mensaje.</li>
+        <li><b>Urgencia y escasez:</b> los plazos perentorios (responder hoy) inducen decisiones apresuradas y disminuyen la verificación.</li>
+        <li><b>Confianza y familiaridad:</b> suplantar a un proveedor conocido o replicar la identidad visual de la entidad genera confianza inmediata.</li>
+        <li><b>Personalización:</b> el uso de nombres, cargos y contextos reales hace que el mensaje sea difícil de distinguir de uno legítimo, lo que eleva notablemente la tasa de éxito frente al phishing genérico (Prado Díaz, 2021).</li>
+      </ul>
+      <p>En síntesis, el vector explota vulnerabilidades humanas y no técnicas, y por ello resulta un habilitador idóneo para introducir el ransomware en una organización cuyo eslabón más expuesto es el usuario final.</p>
+    </div>
+  </section>
+
+  <!-- OBJETIVO -->
+  <section id="objetivo">
+    <div class="wrap reveal">
+      <p class="s-eyebrow mono"><i></i>05 · Contenido</p>
+      <h2 class="s-title">Justificación del objetivo y superficies de ataque</h2>
+      <p>La cooperativa constituye un blanco atractivo por la conjunción de valor, presión para pagar y superficie de ataque disponible:</p>
+      <ul class="clean">
+        <li><b>Valor de la información y de los activos:</b> administra datos personales y financieros de sus asociados y gestiona recursos económicos, activos de alto valor tanto para el cifrado como para la extorsión.</li>
+        <li><b>Presión regulatoria y reputacional:</b> la exposición de datos implica riesgo de sanciones y pérdida de confianza de los asociados, lo que aumenta la probabilidad de pago.</li>
+        <li><b>Madurez de seguridad potencialmente menor:</b> frente a la gran banca, una cooperativa mediana puede disponer de menores recursos y controles, lo que la convierte en un objetivo de mejor relación costo-beneficio para el atacante.</li>
+      </ul>
+      <h3 class="sub-h">Principales superficies de ataque</h3>
+      <ul class="clean">
+        <li><b>El factor humano:</b> empleados susceptibles al engaño; es la superficie explotada por el vector principal.</li>
+        <li><b>El correo electrónico:</b> canal de entrega del ataque; sin filtrado y autenticación adecuados, permite la suplantación.</li>
+        <li><b>Estaciones y servidores sin actualizar:</b> las vulnerabilidades conocidas sin parche facilitan la ejecución y el movimiento lateral.</li>
+        <li><b>Accesos remotos (VPN/RDP) y credenciales débiles:</b> sin múltiple factor de autenticación, las credenciales robadas abren la red.</li>
+        <li><b>Gestión de privilegios y segmentación:</b> los permisos excesivos y las redes planas amplifican el alcance del ataque.</li>
+        <li><b>Copias de respaldo expuestas:</b> los respaldos accesibles desde la red pueden ser cifrados o borrados, eliminando la capacidad de recuperación.</li>
+        <li><b>Terceros y proveedores:</b> la cadena de suministro tecnológica puede ser una vía de entrada o de suplantación.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DEFENSA -->
+  <section id="defensa">
+    <div class="wrap reveal">
+      <p class="s-eyebrow mono"><i></i>06 · Conclusión</p>
+      <h2 class="s-title">Estrategias de defensa</h2>
+      <p>El análisis evidencia que la defensa no puede descansar en un único control, sino en una estrategia por capas (defensa en profundidad) que atienda simultáneamente la dimensión técnica, la administrativa y la de concientización. A continuación se proponen controles justificados según el riesgo identificado, alineados con marcos como el NIST Cybersecurity Framework (NIST, 2018) y la guía #StopRansomware (CISA y MS-ISAC, 2023).</p>
+      <div class="grid3">
+        <div class="dcard">
+          <p class="cap">6.1</p>
+          <h3>Controles técnicos</h3>
+          <ul class="clean">
+            <li><b>Seguridad del correo:</b> filtrado antiphishing, análisis de adjuntos en entorno aislado (sandboxing) y autenticación de remitentes (SPF, DKIM y DMARC). Mitiga la entrega y la suplantación.</li>
+            <li><b>Protección avanzada de estaciones (EDR):</b> detecta y contiene la ejecución del malware, el movimiento lateral y comportamientos anómalos antes del cifrado.</li>
+            <li><b>Autenticación de múltiple factor (MFA):</b> obligatoria en correo, VPN y cuentas administrativas. Neutraliza el uso de credenciales robadas.</li>
+            <li><b>Gestión de parches y vulnerabilidades:</b> cierra las brechas que habilitan la explotación y la escalada.</li>
+            <li><b>Mínimo privilegio y segmentación de red:</b> contiene el impacto y el movimiento lateral.</li>
+            <li><b>Copias de respaldo 3-2-1 con copias inmutables o fuera de línea:</b> con pruebas de restauración. Control decisivo frente al ransomware.</li>
+            <li><b>Bloqueo de macros y filtrado web/DNS:</b> corta canales frecuentes de infección y de comando y control.</li>
+            <li><b>Registro y monitoreo (SIEM):</b> trazabilidad y alertas tempranas para detectar el ataque antes del impacto.</li>
+          </ul>
+        </div>
+        <div class="dcard">
+          <p class="cap">6.2</p>
+          <h3>Controles administrativos</h3>
+          <ul class="clean">
+            <li><b>Políticas de seguridad de la información:</b> uso aceptable, gestión de accesos y clasificación de la información, que dan sustento a los controles técnicos.</li>
+            <li><b>Plan de respuesta a incidentes y de continuidad (DRP/BCP):</b> con roles, responsabilidades y protocolos de comunicación. Reduce el tiempo de recuperación.</li>
+            <li><b>Gestión del ciclo de vida de accesos:</b> altas, bajas y revisión periódica de permisos, para evitar cuentas con privilegios excesivos.</li>
+            <li><b>Gestión de terceros y proveedores:</b> cláusulas de seguridad y verificación de la cadena de suministro.</li>
+            <li><b>Alineación normativa:</b> Sistema de Administración del Riesgo Operativo (Circular Externa 036 de 2022 de la Superintendencia de la Economía Solidaria) y protección de datos personales (Ley 1581 de 2012).</li>
+          </ul>
+        </div>
+        <div class="dcard">
+          <p class="cap">6.3</p>
+          <h3>Concientización</h3>
+          <ul class="clean">
+            <li><b>Programa continuo de capacitación:</b> formación periódica en identificación de phishing e ingeniería social, dado que el usuario es la superficie de ataque principal (Piñón et al., 2023).</li>
+            <li><b>Simulacros de phishing con métricas:</b> campañas controladas que miden y mejoran la resistencia del personal.</li>
+            <li><b>Cultura de reporte:</b> un canal sencillo para reportar correos sospechosos convierte a cada empleado en un sensor temprano.</li>
+            <li><b>Concientización dirigida a cargos de mayor riesgo:</b> tesorería, contabilidad y dirección, blancos más probables del spear-phishing.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="closing">
+        <p>En conclusión, comprender la anatomía de un ataque que combina ransomware e ingeniería social no tiene como fin habilitar su ejecución, sino iluminar los puntos donde la defensa y la detección son más eficaces. La combinación equilibrada de controles técnicos, administrativos y de concientización, articulada bajo un enfoque de defensa en profundidad y gestión del riesgo, permite reducir de forma significativa tanto la probabilidad como el impacto de este tipo de incidentes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCIAS -->
+  <section id="referencias">
+    <div class="wrap reveal">
+      <p class="s-eyebrow mono"><i></i>Fuentes</p>
+      <h2 class="s-title">Referencias bibliográficas</h2>
+      <ol class="refs">
+        <li>Benavides, E., Fuertes, W. y Sánchez, S. (2020). Caracterización de los ataques de phishing y técnicas para mitigarlos. Ataques: una revisión sistemática de la literatura. <i>Ciencia y Tecnología (Quevedo), 13</i>(1), 97&#8211;104.</li>
+        <li>Agencia de Ciberseguridad y Seguridad de las Infraestructuras (CISA) y Centro de Análisis e Intercambio de Información Multiestatal (MS-ISAC). (2023). <i>#StopRansomware guide</i>. CISA. <a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener">https://www.cisa.gov/stopransomware</a></li>
+        <li>Agencia de la Unión Europea para la Ciberseguridad (ENISA). (2023). <i>ENISA threat landscape 2023</i>. ENISA. <a href="https://www.enisa.europa.eu" target="_blank" rel="noopener">https://www.enisa.europa.eu</a></li>
+        <li>Congreso de Colombia. (2012). <i>Ley 1581 de 2012, por la cual se dictan disposiciones generales para la protección de datos personales</i>. Diario Oficial No. 48.587.</li>
+        <li>MITRE. (s.f.). <i>MITRE ATT&amp;CK</i>. Recuperado el 7 de agosto de 2026, de <a href="https://attack.mitre.org" target="_blank" rel="noopener">https://attack.mitre.org</a></li>
+        <li>National Institute of Standards and Technology (NIST). (2018). <i>Framework for improving critical infrastructure cybersecurity (versión 1.1)</i>. NIST. <a href="https://doi.org/10.6028/NIST.CSWP.04162018" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.CSWP.04162018</a></li>
+        <li>Piñón, L. C., Sapién, A. L. y Gutiérrez, M. del C. (2023). Capacitación en ciberseguridad en una empresa mexicana. <i>Información Tecnológica, 34</i>(6), 43&#8211;52.</li>
+        <li>Prado Díaz, J. P. (2021). Ingeniería social, un ejemplo práctico. <i>Revista Odigos, 2</i>(3), 47&#8211;76.</li>
+        <li>Superintendencia de la Economía Solidaria. (2022). <i>Circular Externa 036 de 2022 (Sistema de Administración del Riesgo Operativo, SARO)</i>. Supersolidaria.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">Portafolio de evidencias · Implementación de un ataque por malware</span>
+    <span class="mono"><b>Oscar David Garcés Lans</b> · UNIMINUTO</span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+    if(toggle){
+      toggle.addEventListener('click', function(){
+        var open = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      links.addEventListener('click', function(e){
+        if(e.target.tagName === 'A'){ links.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+      });
+    }
+
+    var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+    var map = {};
+    navAnchors.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if('IntersectionObserver' in window){
+      var revs = document.querySelectorAll('.reveal');
+      var ro = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); } });
+      }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+      revs.forEach(function(el){ ro.observe(el); });
+
+      var secs = document.querySelectorAll('main section, #inicio');
+      var so = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            var id = en.target.id;
+            navAnchors.forEach(function(a){ a.classList.remove('active'); });
+            if(map[id]) map[id].classList.add('active');
+          }
+        });
+      }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+      secs.forEach(function(s){ so.observe(s); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    }
+  })();
+</script>
+</body>
+</html>
